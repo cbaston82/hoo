@@ -45,7 +45,9 @@ export default function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="#"
+                  href="https://www.tiktok.com/@jameshughestv"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-10 h-10 border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-[#C1121F] transition-all duration-200"
                   aria-label="TikTok"
                 >
