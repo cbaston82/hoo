@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const products = [
@@ -9,20 +10,11 @@ const products = [
   { id: 4, name: "HOO Statement Cap", price: "$38", tag: "Limited" },
 ];
 
-const gradients = [
-  "from-[#1e1e1e] to-[#2a2a2a]",
-  "from-[#1a1a1a] to-[#2d1a1a]",
-  "from-[#1e1e1e] to-[#2a2a2a]",
-  "from-[#1a1a1a] to-[#2d1a1a]",
-];
-
 function ProductCard({
   product,
-  gradient,
   index,
 }: {
   product: (typeof products)[0];
-  gradient: string;
   index: number;
 }) {
   return (
@@ -33,18 +25,19 @@ function ProductCard({
       transition={{ duration: 0.6, ease: "easeOut", delay: index * 0.1 }}
       className="group"
     >
-      {/* Image placeholder */}
-      <div
-        className={`relative bg-gradient-to-br ${gradient} aspect-[3/4] mb-4 overflow-hidden`}
-      >
-        {/* HOO watermark */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="font-display text-7xl text-white/5 select-none">HOO</span>
-        </div>
+      {/* Image */}
+      <div className="relative aspect-[3/4] mb-4 overflow-hidden bg-[#2a2a2a]">
+        <Image
+          src="/hoo-tee.png"
+          alt={product.name}
+          fill
+          className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+        />
 
         {/* Tag */}
         {product.tag && (
-          <div className="absolute top-3 left-3">
+          <div className="absolute top-3 left-3 z-10">
             <span className="bg-[#C1121F] text-white text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1">
               {product.tag}
             </span>
@@ -55,7 +48,7 @@ function ProductCard({
         <motion.div
           initial={{ opacity: 0 }}
           whileHover={{ opacity: 1 }}
-          className="absolute inset-0 bg-black/40 flex items-end p-4 transition-opacity duration-300"
+          className="absolute inset-0 bg-black/50 flex items-end p-4 transition-opacity duration-300 z-10"
         >
           <motion.button
             whileHover={{ scale: 1.02 }}
@@ -65,18 +58,13 @@ function ProductCard({
             Add to Cart
           </motion.button>
         </motion.div>
-
-        {/* Shine effect */}
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-tr from-transparent via-white/3 to-transparent" />
       </div>
 
       {/* Product info */}
       <div className="flex items-start justify-between">
-        <div>
-          <h3 className="text-sm font-semibold text-white group-hover:text-[#C1121F] transition-colors duration-200">
-            {product.name}
-          </h3>
-        </div>
+        <h3 className="text-sm font-semibold text-white group-hover:text-[#C1121F] transition-colors duration-200">
+          {product.name}
+        </h3>
         <span className="text-sm font-bold text-white">{product.price}</span>
       </div>
 
@@ -119,12 +107,7 @@ export default function FeaturedCollection() {
         {/* Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {products.map((product, index) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              gradient={gradients[index]}
-              index={index}
-            />
+            <ProductCard key={product.id} product={product} index={index} />
           ))}
         </div>
       </div>

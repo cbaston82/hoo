@@ -1,25 +1,20 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const categories = [
   {
     title: "Best Sellers",
     subtitle: "The essentials everyone reaches for",
-    gradient: "from-[#2a1a1a] to-[#1a1a1a]",
-    accent: "top-right",
   },
   {
     title: "New Arrivals",
     subtitle: "Fresh drops, just landed",
-    gradient: "from-[#1a1a1a] to-[#2a2a2a]",
-    accent: "bottom-left",
   },
   {
     title: "Limited Releases",
     subtitle: "Exclusive. Once it's gone, it's gone.",
-    gradient: "from-[#2d1a1a] to-[#1a1a1a]",
-    accent: "top-left",
   },
 ];
 
@@ -54,31 +49,20 @@ export default function FeaturedCategories() {
               transition={{ duration: 0.7, ease: "easeOut", delay: index * 0.12 }}
               className="group relative"
             >
-              {/* Image placeholder */}
-              <div
-                className={`relative bg-gradient-to-br ${cat.gradient} aspect-[3/4] overflow-hidden`}
-              >
-                {/* Decorative circle accent */}
-                <div
-                  className={`absolute w-48 h-48 rounded-full bg-[#C1121F]/10 blur-3xl pointer-events-none ${
-                    cat.accent === "top-right"
-                      ? "top-0 right-0 translate-x-1/2 -translate-y-1/2"
-                      : cat.accent === "bottom-left"
-                      ? "bottom-0 left-0 -translate-x-1/2 translate-y-1/2"
-                      : "top-0 left-0 -translate-x-1/2 -translate-y-1/2"
-                  }`}
+              <div className="relative aspect-[3/4] overflow-hidden bg-[#2a2a2a]">
+                <Image
+                  src="/hoo-tee.png"
+                  alt={cat.title}
+                  fill
+                  className="object-contain p-6 transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 640px) 100vw, 33vw"
                 />
 
-                {/* HOO watermark */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="font-display text-8xl text-white/5 select-none">HOO</span>
-                </div>
-
                 {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
                 {/* Content */}
-                <div className="absolute bottom-0 left-0 right-0 p-6">
+                <div className="absolute bottom-0 left-0 right-0 p-6 z-10">
                   <h3 className="font-display text-3xl sm:text-4xl text-white mb-1 group-hover:text-[#C1121F] transition-colors duration-300">
                     {cat.title}
                   </h3>

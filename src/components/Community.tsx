@@ -1,24 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
-const communityPosts = [
-  { id: 1, size: "col-span-2 row-span-2" },
-  { id: 2, size: "" },
-  { id: 3, size: "" },
-  { id: 4, size: "" },
-  { id: 5, size: "" },
-  { id: 6, size: "col-span-2" },
-];
-
-const gradientPairs = [
-  ["#1a1a1a", "#2d1a1a"],
-  ["#1e1e1e", "#2a2a2a"],
-  ["#1a1a1a", "#2a1e1e"],
-  ["#1e1e1e", "#1a1a2a"],
-  ["#2a1a1a", "#1a1a1a"],
-  ["#1a1a1a", "#2a2a2a"],
-];
+const communityPosts = [1, 2, 3, 4, 5, 6];
 
 export default function Community() {
   return (
@@ -61,26 +46,25 @@ export default function Community() {
 
         {/* Gallery Grid */}
         <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-3">
-          {communityPosts.map((post, index) => (
+          {communityPosts.map((_, index) => (
             <motion.div
-              key={post.id}
+              key={index}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.08 }}
-              className={`group relative aspect-square overflow-hidden cursor-pointer`}
-              style={{
-                background: `linear-gradient(135deg, ${gradientPairs[index][0]}, ${gradientPairs[index][1]})`,
-              }}
+              className="group relative aspect-square overflow-hidden cursor-pointer bg-[#2a2a2a]"
             >
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="font-display text-4xl sm:text-5xl text-white/5 select-none">
-                  HOO
-                </span>
-              </div>
+              <Image
+                src="/hoo-tee.png"
+                alt="HOO community"
+                fill
+                className="object-contain p-3 transition-transform duration-500 group-hover:scale-110"
+                sizes="(max-width: 640px) 33vw, 25vw"
+              />
 
               {/* Hover overlay */}
-              <div className="absolute inset-0 bg-[#C1121F]/0 group-hover:bg-[#C1121F]/20 transition-all duration-300 flex items-center justify-center">
+              <div className="absolute inset-0 bg-[#C1121F]/0 group-hover:bg-[#C1121F]/25 transition-all duration-300 flex items-center justify-center">
                 <svg
                   className="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                   fill="currentColor"
@@ -102,8 +86,7 @@ export default function Community() {
           className="mt-10 text-center"
         >
           <p className="text-white/40 text-sm mb-4">
-            Tag{" "}
-            <span className="text-[#C1121F] font-semibold">#HoldOurOwn</span> to be featured
+            Tag <span className="text-[#C1121F] font-semibold">#HoldOurOwn</span> to be featured
           </p>
         </motion.div>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 export default function BrandStory() {
@@ -73,14 +74,16 @@ export default function BrandStory() {
             transition={{ duration: 0.9, ease: "easeOut", delay: 0.15 }}
             className="relative"
           >
-            {/* Main image placeholder */}
-            <div className="relative aspect-[4/5] bg-gradient-to-br from-[#2a2a2a] to-[#1a1a1a] overflow-hidden">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="font-display text-[180px] text-white/5 select-none leading-none">
-                  HOO
-                </span>
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f]/60 to-transparent" />
+            {/* Main image */}
+            <div className="relative aspect-[4/5] bg-[#2a2a2a] overflow-hidden">
+              <Image
+                src="/hoo-tee.png"
+                alt="HOO Tee"
+                fill
+                className="object-contain p-6"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f]/40 to-transparent pointer-events-none" />
               <div className="absolute bottom-8 left-8 right-8">
                 <p className="font-display text-2xl text-white/40 tracking-widest">
                   HOLD OUR OWN
